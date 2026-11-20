@@ -12,6 +12,7 @@
 | 5.6     | v0.7.0-tms-5.6      |
 | 5.7     | v1.0.0-tms-5.7      |
 | 5.8     | v2.0.1-tms-5.8      |
+| 6.0     | v2.0.4-tms-6.0      |
 | Cloud   | v2.0.0 +            |
 
 Note: v2 versions import should be like this:
