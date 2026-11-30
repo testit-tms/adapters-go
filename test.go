@@ -71,11 +71,8 @@ func Test(t *testing.T, m TestMetadata, f func()) {
 			testPhaseObjects.resultID = id
 		}
 
-		// In realtime mode, notify sync-storage per test.
-		// In non-realtime mode, onBlockCompleted is called once during Flush().
-		if cfg.ImportRealtime {
-			onBlockCompleted()
-		}
+		// Worker completed / wait-completion happen once in Flush() or tms.Run() teardown.
+		// Do not mark completed per test (keeps keep-alive alive for the whole process).
 	}()
 
 	if testPhaseObjects.before != nil && testPhaseObjects.before.status == models.Failed {

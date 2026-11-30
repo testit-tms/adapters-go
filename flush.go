@@ -28,6 +28,9 @@ func Run(m *testing.M) int {
 	code := m.Run()
 	if !cfg.ImportRealtime {
 		Flush()
+	} else {
+		// Realtime already wrote results; still need worker completed + wait-completion.
+		completeSyncStorage()
 	}
 	return code
 }
@@ -53,7 +56,7 @@ func doFlush() {
 
 	if len(results) == 0 {
 		logger.Info("No pending test results to flush", slog.String("op", op))
-		onBlockCompleted()
+		completeSyncStorage()
 		return
 	}
 
@@ -85,8 +88,8 @@ func doFlush() {
 
 	logger.Info("Flush completed", slog.Int("count", len(results)), slog.String("op", op))
 
-	// Notify sync-storage that all tests are done
-	onBlockCompleted()
+	// Notify sync-storage that all tests are done, then await Work X.
+	completeSyncStorage()
 }
 
 // addPendingResult adds a test result to the pending buffer.
