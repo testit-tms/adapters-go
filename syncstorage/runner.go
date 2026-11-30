@@ -50,12 +50,14 @@ type Runner struct {
 	isRunning           bool
 	isExternal          bool
 
-	process       *exec.Cmd
-	client        *Client
-	logger        *slog.Logger
-	mu            sync.Mutex
-	keepAliveStop chan struct{}
-	keepAliveMu   sync.Mutex
+	process         *exec.Cmd
+	client          *Client
+	logger          *slog.Logger
+	mu              sync.Mutex
+	keepAliveStop   chan struct{}
+	keepAliveMu     sync.Mutex
+	resolvedVersion string
+	resolveOnce     sync.Once
 }
 
 // NewRunner creates a new SyncStorage runner.
@@ -400,8 +402,21 @@ func (r *Runner) waitForStartup() bool {
 	return false
 }
 
+func (r *Runner) resolvedSyncStorageVersion() string {
+	r.resolveOnce.Do(func() {
+		selected := resolveLatest(syncStorageVersion)
+		r.resolvedVersion = selected
+		if selected != syncStorageVersion {
+			r.logger.Info("Sync Storage: resolved floor to latest patch",
+				"floor", syncStorageVersion, "selected", selected)
+		}
+	})
+	return r.resolvedVersion
+}
+
 func (r *Runner) prepareExecutable() (string, error) {
-	fileName := getExecutableFileName()
+	version := r.resolvedSyncStorageVersion()
+	fileName := getExecutableFileName(version)
 	cacheDir := filepath.Join("build", ".caches")
 	if err := os.MkdirAll(cacheDir, 0o755); err != nil {
 		return "", fmt.Errorf("failed to create cache dir: %w", err)
@@ -414,8 +429,8 @@ func (r *Runner) prepareExecutable() (string, error) {
 		}
 		return filepath.Abs(targetPath)
 	}
-	r.logger.Info("Downloading sync-storage executable")
-	downloadURL := fmt.Sprintf("%s%s/%s", syncStorageRepoURL, syncStorageVersion, fileName)
+	r.logger.Info("Downloading sync-storage executable", "version", version)
+	downloadURL := fmt.Sprintf("%s%s/%s", syncStorageRepoURL, version, fileName)
 	if err := downloadFile(downloadURL, targetPath); err != nil {
 		return "", fmt.Errorf("failed to download sync-storage: %w", err)
 	}
@@ -425,7 +440,7 @@ func (r *Runner) prepareExecutable() (string, error) {
 	return filepath.Abs(targetPath)
 }
 
-func getExecutableFileName() string {
+func getExecutableFileName(version string) string {
 	var osPart, archPart string
 	switch runtime.GOOS {
 	case "windows":
@@ -445,7 +460,7 @@ func getExecutableFileName() string {
 	default:
 		panic(fmt.Sprintf("unsupported architecture: %s", runtime.GOARCH))
 	}
-	name := fmt.Sprintf("syncstorage-%s-%s_%s", syncStorageVersion, osPart, archPart)
+	name := fmt.Sprintf("syncstorage-%s-%s_%s", version, osPart, archPart)
 	if runtime.GOOS == "windows" {
 		name += ".exe"
 	}
