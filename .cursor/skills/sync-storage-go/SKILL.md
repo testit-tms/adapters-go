@@ -13,7 +13,8 @@ description: >-
 - Do **not** finalize test-result status via `PUT /api/v2/testResults/{id}`. Finals = Work X / send-test-result.
 - Prefer port bump (`preferred .. +SYNC_STORAGE_PORT_MAX_BUMP`) over fail-fast / silent “no sync-storage” when the preferred port has another `testRunId` or start/register loses a race.
 - After `/register`: **keep-alive** every ~25s; stop on `completed` / `CompleteProcessing`. Quiet generic keep-alive 404 (only WARN on `Worker not found`).
-- Pin sync-storage to **0.4.x** with `/keep_alive` + `/health.testRunId` (this branch: `v0.4.3-tms-6.0`).
+- Pin sync-storage **floor** to **0.4.x** with `/keep_alive` + `/health.testRunId` (this branch: `v0.4.3-tms-6.0`).
+- At download time resolve **latest patch** on the same `major.minor` + channel (`v0.4.3` → `v0.4.4` when published; TMS channel stays on `*-tms-6.0`).
 
 ## Lifecycle
 
