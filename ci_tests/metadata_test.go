@@ -83,7 +83,7 @@ func TestMetadata_with_work_item_ids_failed(t *testing.T) {
 	tms.Test(t,
 		tms.TestMetadata{
 			DisplayName: "with work item ids failed",
-			WorkItemIds: []string{"12345", "54321"},
+			WorkItemIds: []string{"123", "321"},
 		},
 		func() {
 			tms.True(t, false)
@@ -279,7 +279,7 @@ func TestMetadata_with_all_failed(t *testing.T) {
 			DisplayName: "with all failed",
 			ExternalId:  "with_all_failed",
 			Title:       "with title",
-			WorkItemIds: []string{"12345", "54321"},
+			WorkItemIds: []string{"123", "321"},
 			Description: "with description",
 			Labels:      []string{"label01", "label02"},
 			ClassName:   "CustomClassName",

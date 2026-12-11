@@ -75,6 +75,10 @@ func testToAutotestModel(test TestResult, projectId string) tmsclient.AutoTestCr
 		req.SetSetup(stepToAutoTestStepModel(test.setups))
 	}
 
+	if len(test.teardowns) != 0 {
+		req.SetTeardown(stepToAutoTestStepModel(test.teardowns))
+	}
+
 	req.SetExternalKey(test.externalKey)
 	applyLayerToCreate(req, test.layer)
 
