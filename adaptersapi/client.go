@@ -63,11 +63,17 @@ type APIClient struct {
 
 	ProjectSectionsAPI *ProjectSectionsAPIService
 
+	ProjectTestPlanAttributesAPI *ProjectTestPlanAttributesAPIService
+
 	ProjectWorkItemsAPI *ProjectWorkItemsAPIService
 
 	ProjectsAPI *ProjectsAPIService
 
 	SectionsAPI *SectionsAPIService
+
+	TestPlansAPI *TestPlansAPIService
+
+	TestPointsAPI *TestPointsAPIService
 
 	TestResultsAPI *TestResultsAPIService
 
@@ -101,9 +107,12 @@ func NewAPIClient(cfg *Configuration) *APIClient {
 	c.ParametersAPI = (*ParametersAPIService)(&c.common)
 	c.ProjectAttributesAPI = (*ProjectAttributesAPIService)(&c.common)
 	c.ProjectSectionsAPI = (*ProjectSectionsAPIService)(&c.common)
+	c.ProjectTestPlanAttributesAPI = (*ProjectTestPlanAttributesAPIService)(&c.common)
 	c.ProjectWorkItemsAPI = (*ProjectWorkItemsAPIService)(&c.common)
 	c.ProjectsAPI = (*ProjectsAPIService)(&c.common)
 	c.SectionsAPI = (*SectionsAPIService)(&c.common)
+	c.TestPlansAPI = (*TestPlansAPIService)(&c.common)
+	c.TestPointsAPI = (*TestPointsAPIService)(&c.common)
 	c.TestResultsAPI = (*TestResultsAPIService)(&c.common)
 	c.TestRunsAPI = (*TestRunsAPIService)(&c.common)
 	c.WorkItemsAPI = (*WorkItemsAPIService)(&c.common)

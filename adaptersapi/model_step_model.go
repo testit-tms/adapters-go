@@ -23,6 +23,8 @@ var _ MappedNullable = &StepModel{}
 type StepModel struct {
 	// Nested shared steps are allowed
 	WorkItem NullableSharedStepModel `json:"workItem,omitempty"`
+	// Filled for auto test cases from the linked autotest
+	Steps []StepModel `json:"steps,omitempty"`
 	Id string `json:"id"`
 	Action NullableString `json:"action,omitempty"`
 	Expected NullableString `json:"expected,omitempty"`
@@ -91,6 +93,39 @@ func (o *StepModel) SetWorkItemNil() {
 // UnsetWorkItem ensures that no value is present for WorkItem, not even an explicit nil
 func (o *StepModel) UnsetWorkItem() {
 	o.WorkItem.Unset()
+}
+
+// GetSteps returns the Steps field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *StepModel) GetSteps() []StepModel {
+	if o == nil {
+		var ret []StepModel
+		return ret
+	}
+	return o.Steps
+}
+
+// GetStepsOk returns a tuple with the Steps field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *StepModel) GetStepsOk() ([]StepModel, bool) {
+	if o == nil || IsNil(o.Steps) {
+		return nil, false
+	}
+	return o.Steps, true
+}
+
+// HasSteps returns a boolean if a field has been set.
+func (o *StepModel) HasSteps() bool {
+	if o != nil && !IsNil(o.Steps) {
+		return true
+	}
+
+	return false
+}
+
+// SetSteps gets a reference to the given []StepModel and assigns it to the Steps field.
+func (o *StepModel) SetSteps(v []StepModel) {
+	o.Steps = v
 }
 
 // GetId returns the Id field value
@@ -339,6 +374,9 @@ func (o StepModel) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	if o.WorkItem.IsSet() {
 		toSerialize["workItem"] = o.WorkItem.Get()
+	}
+	if o.Steps != nil {
+		toSerialize["steps"] = o.Steps
 	}
 	toSerialize["id"] = o.Id
 	if o.Action.IsSet() {

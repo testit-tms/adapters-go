@@ -24,6 +24,8 @@ type ParameterShortModel struct {
 	Id string `json:"id"`
 	SharedStepId NullableString `json:"sharedStepId,omitempty"`
 	ParameterKeyId string `json:"parameterKeyId"`
+	// Indicates that the parameter option is deleted
+	IsDeleted bool `json:"isDeleted"`
 	// Value of the parameter
 	Value string `json:"value"`
 	// Key of the parameter
@@ -37,10 +39,11 @@ type _ParameterShortModel ParameterShortModel
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewParameterShortModel(id string, parameterKeyId string, value string, name string, projectIds []string) *ParameterShortModel {
+func NewParameterShortModel(id string, parameterKeyId string, isDeleted bool, value string, name string, projectIds []string) *ParameterShortModel {
 	this := ParameterShortModel{}
 	this.Id = id
 	this.ParameterKeyId = parameterKeyId
+	this.IsDeleted = isDeleted
 	this.Value = value
 	this.Name = name
 	this.ProjectIds = projectIds
@@ -145,6 +148,30 @@ func (o *ParameterShortModel) SetParameterKeyId(v string) {
 	o.ParameterKeyId = v
 }
 
+// GetIsDeleted returns the IsDeleted field value
+func (o *ParameterShortModel) GetIsDeleted() bool {
+	if o == nil {
+		var ret bool
+		return ret
+	}
+
+	return o.IsDeleted
+}
+
+// GetIsDeletedOk returns a tuple with the IsDeleted field value
+// and a boolean to check if the value has been set.
+func (o *ParameterShortModel) GetIsDeletedOk() (*bool, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.IsDeleted, true
+}
+
+// SetIsDeleted sets field value
+func (o *ParameterShortModel) SetIsDeleted(v bool) {
+	o.IsDeleted = v
+}
+
 // GetValue returns the Value field value
 func (o *ParameterShortModel) GetValue() string {
 	if o == nil {
@@ -232,6 +259,7 @@ func (o ParameterShortModel) ToMap() (map[string]interface{}, error) {
 		toSerialize["sharedStepId"] = o.SharedStepId.Get()
 	}
 	toSerialize["parameterKeyId"] = o.ParameterKeyId
+	toSerialize["isDeleted"] = o.IsDeleted
 	toSerialize["value"] = o.Value
 	toSerialize["name"] = o.Name
 	toSerialize["projectIds"] = o.ProjectIds
@@ -245,6 +273,7 @@ func (o *ParameterShortModel) UnmarshalJSON(data []byte) (err error) {
 	requiredProperties := []string{
 		"id",
 		"parameterKeyId",
+		"isDeleted",
 		"value",
 		"name",
 		"projectIds",

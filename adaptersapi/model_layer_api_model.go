@@ -21,7 +21,7 @@ var _ MappedNullable = &LayerApiModel{}
 
 // LayerApiModel Model of auto test layer for use in requests.
 type LayerApiModel struct {
-	// Name of the test pyramid layer.              Available layers:              * Unit * Component * API * UI * E2E * Contract
+	// Name of the test pyramid layer.                Available layers:                * Unit  * Component  * API  * UI  * E2E  * Contract
 	Name string `json:"name"`
 	// Source of the test pyramid layer.
 	Source LayerSource `json:"source"`

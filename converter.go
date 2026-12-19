@@ -108,7 +108,8 @@ func stepToAutoTestStepModel(s []StepResult) []tmsclient.AutoTestStepApiModel {
 }
 
 func testToUpdateAutotestModel(test TestResult, autotest tmsclient.AutoTestApiResult) tmsclient.AutoTestUpdateApiModel {
-	req := tmsclient.NewAutoTestUpdateApiModel(autotest.ProjectId, test.externalId, test.displayName, false)
+	req := tmsclient.NewAutoTestUpdateApiModel(autotest.ProjectId, test.externalId, test.displayName)
+	req.SetResetLayer(false)
 
 	if test.description != "" {
 		req.SetDescription(test.description)

@@ -44,7 +44,7 @@ type AutoTestUpdateApiModel struct {
 	// Layer of the autotest. Assigns layer by rules if omitted.
 	Layer NullableLayerApiModel `json:"layer,omitempty"`
 	// Indicates if the autotest layer should be reset.
-	ResetLayer bool `json:"resetLayer"`
+	ResetLayer NullableBool `json:"resetLayer,omitempty"`
 	// Collection of the autotest steps
 	Steps []AutoTestStepApiModel `json:"steps,omitempty"`
 	// Collection of the autotest setup steps
@@ -65,12 +65,11 @@ type _AutoTestUpdateApiModel AutoTestUpdateApiModel
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewAutoTestUpdateApiModel(projectId string, externalId string, name string, resetLayer bool) *AutoTestUpdateApiModel {
+func NewAutoTestUpdateApiModel(projectId string, externalId string, name string) *AutoTestUpdateApiModel {
 	this := AutoTestUpdateApiModel{}
 	this.ProjectId = projectId
 	this.ExternalId = externalId
 	this.Name = name
-	this.ResetLayer = resetLayer
 	return &this
 }
 
@@ -490,28 +489,46 @@ func (o *AutoTestUpdateApiModel) UnsetLayer() {
 	o.Layer.Unset()
 }
 
-// GetResetLayer returns the ResetLayer field value
+// GetResetLayer returns the ResetLayer field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *AutoTestUpdateApiModel) GetResetLayer() bool {
-	if o == nil {
+	if o == nil || IsNil(o.ResetLayer.Get()) {
 		var ret bool
 		return ret
 	}
-
-	return o.ResetLayer
+	return *o.ResetLayer.Get()
 }
 
-// GetResetLayerOk returns a tuple with the ResetLayer field value
+// GetResetLayerOk returns a tuple with the ResetLayer field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *AutoTestUpdateApiModel) GetResetLayerOk() (*bool, bool) {
 	if o == nil {
 		return nil, false
 	}
-	return &o.ResetLayer, true
+	return o.ResetLayer.Get(), o.ResetLayer.IsSet()
 }
 
-// SetResetLayer sets field value
+// HasResetLayer returns a boolean if a field has been set.
+func (o *AutoTestUpdateApiModel) HasResetLayer() bool {
+	if o != nil && o.ResetLayer.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetResetLayer gets a reference to the given NullableBool and assigns it to the ResetLayer field.
 func (o *AutoTestUpdateApiModel) SetResetLayer(v bool) {
-	o.ResetLayer = v
+	o.ResetLayer.Set(&v)
+}
+// SetResetLayerNil sets the value for ResetLayer to be an explicit nil
+func (o *AutoTestUpdateApiModel) SetResetLayerNil() {
+	o.ResetLayer.Set(nil)
+}
+
+// UnsetResetLayer ensures that no value is present for ResetLayer, not even an explicit nil
+func (o *AutoTestUpdateApiModel) UnsetResetLayer() {
+	o.ResetLayer.Unset()
 }
 
 // GetSteps returns the Steps field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -749,7 +766,9 @@ func (o AutoTestUpdateApiModel) ToMap() (map[string]interface{}, error) {
 	if o.Layer.IsSet() {
 		toSerialize["layer"] = o.Layer.Get()
 	}
-	toSerialize["resetLayer"] = o.ResetLayer
+	if o.ResetLayer.IsSet() {
+		toSerialize["resetLayer"] = o.ResetLayer.Get()
+	}
 	if o.Steps != nil {
 		toSerialize["steps"] = o.Steps
 	}
@@ -779,7 +798,6 @@ func (o *AutoTestUpdateApiModel) UnmarshalJSON(data []byte) (err error) {
 		"projectId",
 		"externalId",
 		"name",
-		"resetLayer",
 	}
 
 	allProperties := make(map[string]interface{})

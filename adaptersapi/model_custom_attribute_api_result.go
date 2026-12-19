@@ -25,7 +25,7 @@ type CustomAttributeApiResult struct {
 	Id string `json:"id"`
 	// Optional code identifier for the attribute
 	Code NullableString `json:"code,omitempty"`
-	// Collection of the attribute options   Available for attributes of type `options` and `multiple options` only
+	// Collection of the attribute options      Available for attributes of type `options` and `multiple options` only
 	Options []CustomAttributeOptionApiResult `json:"options"`
 	// Type of the attribute
 	Type CustomAttributeType `json:"type"`
@@ -43,7 +43,7 @@ type CustomAttributeApiResult struct {
 	IsReadOnly bool `json:"isReadOnly"`
 	// Indicates if the attribute is system
 	IsSystem bool `json:"isSystem"`
-	// Collection of the attribute targets   Defines where the attribute can be used (e.g., TestCases, AutoTestCases, TestPlans)
+	// Collection of the attribute targets      Defines where the attribute can be used (e.g., TestCases, AutoTestCases, TestPlans)
 	Targets []string `json:"targets"`
 }
 

@@ -23,7 +23,7 @@ var _ MappedNullable = &GlobalCustomAttributeUpdateApiModel{}
 type GlobalCustomAttributeUpdateApiModel struct {
 	// Name of attribute
 	Name string `json:"name"`
-	// Collection of attribute options   Available for attributes of type `options` and `multiple options` only
+	// Collection of attribute options      Available for attributes of type `options` and `multiple options` only
 	Options []CustomAttributeOptionUpdateApiModel `json:"options,omitempty"`
 	// Indicates whether the attribute is available
 	IsEnabled NullableBool `json:"isEnabled,omitempty"`
