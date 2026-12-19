@@ -29,7 +29,7 @@ type CustomAttributeModel struct {
 	Type CustomAttributeTypesEnum `json:"type"`
 	// Collection of the attribute options.
 	Options []CustomAttributeOptionModel `json:"options"`
-	// Collection of the attribute targets.   Defines where the attribute can be used (e.g., TestCases, AutoTestCases, TestPlans).
+	// Collection of the attribute targets.      Defines where the attribute can be used (e.g., TestCases, AutoTestCases, TestPlans).
 	Targets []string `json:"targets"`
 	// Indicates if the attribute is read-only.
 	IsReadOnly bool `json:"isReadOnly"`

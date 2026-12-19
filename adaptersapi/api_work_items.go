@@ -17,6 +17,8 @@ import (
 	"net/http"
 	"net/url"
 	"strings"
+	"time"
+	"reflect"
 )
 
 
@@ -87,6 +89,340 @@ func (a *WorkItemsAPIService) AdaptersWorkItemsIdGetExecute(r ApiAdaptersWorkIte
 	}
 	if r.versionNumber != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "versionNumber", r.versionNumber, "form", "")
+	}
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["PrivateToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		if localVarHTTPResponse.StatusCode == 400 {
+			var v ValidationProblemDetails
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 401 {
+			var v ProblemDetails
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 403 {
+			var v ProblemDetails
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 404 {
+			var v ProblemDetails
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 409 {
+			var v ProblemDetails
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 422 {
+			var v ProblemDetails
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type ApiAdaptersWorkItemsIdTestResultsHistoryGetRequest struct {
+	ctx context.Context
+	ApiService *WorkItemsAPIService
+	id string
+	from *time.Time
+	to *time.Time
+	configurationIds *[]string
+	testPlanId *string
+	userIds *[]string
+	statusCodes *[]string
+	automated *bool
+	testRunId *string
+	skip *int32
+	take *int32
+	orderBy *string
+	searchField *string
+	searchValue *string
+}
+
+// Take results from this date
+func (r ApiAdaptersWorkItemsIdTestResultsHistoryGetRequest) From(from time.Time) ApiAdaptersWorkItemsIdTestResultsHistoryGetRequest {
+	r.from = &from
+	return r
+}
+
+// Take results until this date
+func (r ApiAdaptersWorkItemsIdTestResultsHistoryGetRequest) To(to time.Time) ApiAdaptersWorkItemsIdTestResultsHistoryGetRequest {
+	r.to = &to
+	return r
+}
+
+// Identifiers of test result configurations
+func (r ApiAdaptersWorkItemsIdTestResultsHistoryGetRequest) ConfigurationIds(configurationIds []string) ApiAdaptersWorkItemsIdTestResultsHistoryGetRequest {
+	r.configurationIds = &configurationIds
+	return r
+}
+
+// Identifier of test plan which contains test results
+func (r ApiAdaptersWorkItemsIdTestResultsHistoryGetRequest) TestPlanId(testPlanId string) ApiAdaptersWorkItemsIdTestResultsHistoryGetRequest {
+	r.testPlanId = &testPlanId
+	return r
+}
+
+// Identifiers of users who set test results
+func (r ApiAdaptersWorkItemsIdTestResultsHistoryGetRequest) UserIds(userIds []string) ApiAdaptersWorkItemsIdTestResultsHistoryGetRequest {
+	r.userIds = &userIds
+	return r
+}
+
+// List of status codes of test results
+func (r ApiAdaptersWorkItemsIdTestResultsHistoryGetRequest) StatusCodes(statusCodes []string) ApiAdaptersWorkItemsIdTestResultsHistoryGetRequest {
+	r.statusCodes = &statusCodes
+	return r
+}
+
+// If result must consist of only manual/automated test results
+func (r ApiAdaptersWorkItemsIdTestResultsHistoryGetRequest) Automated(automated bool) ApiAdaptersWorkItemsIdTestResultsHistoryGetRequest {
+	r.automated = &automated
+	return r
+}
+
+// Identifier of test run which contains test results
+func (r ApiAdaptersWorkItemsIdTestResultsHistoryGetRequest) TestRunId(testRunId string) ApiAdaptersWorkItemsIdTestResultsHistoryGetRequest {
+	r.testRunId = &testRunId
+	return r
+}
+
+// Amount of items to be skipped (offset)
+func (r ApiAdaptersWorkItemsIdTestResultsHistoryGetRequest) Skip(skip int32) ApiAdaptersWorkItemsIdTestResultsHistoryGetRequest {
+	r.skip = &skip
+	return r
+}
+
+// Amount of items to be taken (limit)
+func (r ApiAdaptersWorkItemsIdTestResultsHistoryGetRequest) Take(take int32) ApiAdaptersWorkItemsIdTestResultsHistoryGetRequest {
+	r.take = &take
+	return r
+}
+
+// SQL-like  ORDER BY statement (column1 ASC|DESC , column2 ASC|DESC)
+func (r ApiAdaptersWorkItemsIdTestResultsHistoryGetRequest) OrderBy(orderBy string) ApiAdaptersWorkItemsIdTestResultsHistoryGetRequest {
+	r.orderBy = &orderBy
+	return r
+}
+
+// Property name for searching
+func (r ApiAdaptersWorkItemsIdTestResultsHistoryGetRequest) SearchField(searchField string) ApiAdaptersWorkItemsIdTestResultsHistoryGetRequest {
+	r.searchField = &searchField
+	return r
+}
+
+// Value for searching
+func (r ApiAdaptersWorkItemsIdTestResultsHistoryGetRequest) SearchValue(searchValue string) ApiAdaptersWorkItemsIdTestResultsHistoryGetRequest {
+	r.searchValue = &searchValue
+	return r
+}
+
+func (r ApiAdaptersWorkItemsIdTestResultsHistoryGetRequest) Execute() ([]TestResultHistoryReportApiResult, *http.Response, error) {
+	return r.ApiService.AdaptersWorkItemsIdTestResultsHistoryGetExecute(r)
+}
+
+/*
+AdaptersWorkItemsIdTestResultsHistoryGet Get test results history of work item
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param id
+ @return ApiAdaptersWorkItemsIdTestResultsHistoryGetRequest
+*/
+func (a *WorkItemsAPIService) AdaptersWorkItemsIdTestResultsHistoryGet(ctx context.Context, id string) ApiAdaptersWorkItemsIdTestResultsHistoryGetRequest {
+	return ApiAdaptersWorkItemsIdTestResultsHistoryGetRequest{
+		ApiService: a,
+		ctx: ctx,
+		id: id,
+	}
+}
+
+// Execute executes the request
+//  @return []TestResultHistoryReportApiResult
+func (a *WorkItemsAPIService) AdaptersWorkItemsIdTestResultsHistoryGetExecute(r ApiAdaptersWorkItemsIdTestResultsHistoryGetRequest) ([]TestResultHistoryReportApiResult, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  []TestResultHistoryReportApiResult
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "WorkItemsAPIService.AdaptersWorkItemsIdTestResultsHistoryGet")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/adapters/workItems/{id}/testResults/history"
+	localVarPath = strings.Replace(localVarPath, "{"+"id"+"}", url.PathEscape(parameterValueToString(r.id, "id")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
+	if r.from != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "from", r.from, "form", "")
+	}
+	if r.to != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "to", r.to, "form", "")
+	}
+	if r.configurationIds != nil {
+		t := *r.configurationIds
+		if reflect.TypeOf(t).Kind() == reflect.Slice {
+			s := reflect.ValueOf(t)
+			for i := 0; i < s.Len(); i++ {
+				parameterAddToHeaderOrQuery(localVarQueryParams, "configurationIds", s.Index(i).Interface(), "form", "multi")
+			}
+		} else {
+			parameterAddToHeaderOrQuery(localVarQueryParams, "configurationIds", t, "form", "multi")
+		}
+	}
+	if r.testPlanId != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "testPlanId", r.testPlanId, "form", "")
+	}
+	if r.userIds != nil {
+		t := *r.userIds
+		if reflect.TypeOf(t).Kind() == reflect.Slice {
+			s := reflect.ValueOf(t)
+			for i := 0; i < s.Len(); i++ {
+				parameterAddToHeaderOrQuery(localVarQueryParams, "userIds", s.Index(i).Interface(), "form", "multi")
+			}
+		} else {
+			parameterAddToHeaderOrQuery(localVarQueryParams, "userIds", t, "form", "multi")
+		}
+	}
+	if r.statusCodes != nil {
+		t := *r.statusCodes
+		if reflect.TypeOf(t).Kind() == reflect.Slice {
+			s := reflect.ValueOf(t)
+			for i := 0; i < s.Len(); i++ {
+				parameterAddToHeaderOrQuery(localVarQueryParams, "statusCodes", s.Index(i).Interface(), "form", "multi")
+			}
+		} else {
+			parameterAddToHeaderOrQuery(localVarQueryParams, "statusCodes", t, "form", "multi")
+		}
+	}
+	if r.automated != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "automated", r.automated, "form", "")
+	}
+	if r.testRunId != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "testRunId", r.testRunId, "form", "")
+	}
+	if r.skip != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "Skip", r.skip, "form", "")
+	}
+	if r.take != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "Take", r.take, "form", "")
+	}
+	if r.orderBy != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "OrderBy", r.orderBy, "form", "")
+	}
+	if r.searchField != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "SearchField", r.searchField, "form", "")
+	}
+	if r.searchValue != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "SearchValue", r.searchValue, "form", "")
 	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
@@ -403,6 +739,179 @@ func (a *WorkItemsAPIService) AdaptersWorkItemsPostExecute(r ApiAdaptersWorkItem
 	}
 
 	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type ApiAdaptersWorkItemsPutRequest struct {
+	ctx context.Context
+	ApiService *WorkItemsAPIService
+	updateWorkItemApiModel *UpdateWorkItemApiModel
+}
+
+func (r ApiAdaptersWorkItemsPutRequest) UpdateWorkItemApiModel(updateWorkItemApiModel UpdateWorkItemApiModel) ApiAdaptersWorkItemsPutRequest {
+	r.updateWorkItemApiModel = &updateWorkItemApiModel
+	return r
+}
+
+func (r ApiAdaptersWorkItemsPutRequest) Execute() (*http.Response, error) {
+	return r.ApiService.AdaptersWorkItemsPutExecute(r)
+}
+
+/*
+AdaptersWorkItemsPut Updates work item
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @return ApiAdaptersWorkItemsPutRequest
+*/
+func (a *WorkItemsAPIService) AdaptersWorkItemsPut(ctx context.Context) ApiAdaptersWorkItemsPutRequest {
+	return ApiAdaptersWorkItemsPutRequest{
+		ApiService: a,
+		ctx: ctx,
+	}
+}
+
+// Execute executes the request
+func (a *WorkItemsAPIService) AdaptersWorkItemsPutExecute(r ApiAdaptersWorkItemsPutRequest) (*http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPut
+		localVarPostBody     interface{}
+		formFiles            []formFile
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "WorkItemsAPIService.AdaptersWorkItemsPut")
+	if err != nil {
+		return nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/adapters/workItems"
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.updateWorkItemApiModel
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["PrivateToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		if localVarHTTPResponse.StatusCode == 400 {
+			var v ValidationProblemDetails
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 401 {
+			var v ProblemDetails
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 403 {
+			var v ProblemDetails
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 404 {
+			var v ProblemDetails
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 409 {
+			var v ProblemDetails
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 422 {
+			var v ProblemDetails
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+		}
+		return localVarHTTPResponse, newErr
+	}
+
+	return localVarHTTPResponse, nil
 }
 
 type ApiAdaptersWorkItemsSearchPostRequest struct {

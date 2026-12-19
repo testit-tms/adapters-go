@@ -51,8 +51,6 @@ type WorkItemShortApiResult struct {
 	IsDeleted bool `json:"isDeleted"`
 	// Array of tag names of Work Item
 	TagNames []string `json:"tagNames,omitempty"`
-	// Set of iterations related to Work Item
-	Iterations []IterationApiResult `json:"iterations"`
 	// Set of links related to Work Item
 	Links []LinkShortApiResult `json:"links"`
 }
@@ -63,7 +61,7 @@ type _WorkItemShortApiResult WorkItemShortApiResult
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewWorkItemShortApiResult(id string, name string, entityTypeName string, projectId string, sectionId string, sectionName string, isAutomated bool, globalId int64, duration int64, state WorkItemStates, priority WorkItemPriorityModel, sourceType WorkItemSourceTypeModel, isDeleted bool, iterations []IterationApiResult, links []LinkShortApiResult) *WorkItemShortApiResult {
+func NewWorkItemShortApiResult(id string, name string, entityTypeName string, projectId string, sectionId string, sectionName string, isAutomated bool, globalId int64, duration int64, state WorkItemStates, priority WorkItemPriorityModel, sourceType WorkItemSourceTypeModel, isDeleted bool, links []LinkShortApiResult) *WorkItemShortApiResult {
 	this := WorkItemShortApiResult{}
 	this.Id = id
 	this.Name = name
@@ -78,7 +76,6 @@ func NewWorkItemShortApiResult(id string, name string, entityTypeName string, pr
 	this.Priority = priority
 	this.SourceType = sourceType
 	this.IsDeleted = isDeleted
-	this.Iterations = iterations
 	this.Links = links
 	return &this
 }
@@ -469,30 +466,6 @@ func (o *WorkItemShortApiResult) SetTagNames(v []string) {
 	o.TagNames = v
 }
 
-// GetIterations returns the Iterations field value
-func (o *WorkItemShortApiResult) GetIterations() []IterationApiResult {
-	if o == nil {
-		var ret []IterationApiResult
-		return ret
-	}
-
-	return o.Iterations
-}
-
-// GetIterationsOk returns a tuple with the Iterations field value
-// and a boolean to check if the value has been set.
-func (o *WorkItemShortApiResult) GetIterationsOk() ([]IterationApiResult, bool) {
-	if o == nil {
-		return nil, false
-	}
-	return o.Iterations, true
-}
-
-// SetIterations sets field value
-func (o *WorkItemShortApiResult) SetIterations(v []IterationApiResult) {
-	o.Iterations = v
-}
-
 // GetLinks returns the Links field value
 func (o *WorkItemShortApiResult) GetLinks() []LinkShortApiResult {
 	if o == nil {
@@ -546,7 +519,6 @@ func (o WorkItemShortApiResult) ToMap() (map[string]interface{}, error) {
 	if o.TagNames != nil {
 		toSerialize["tagNames"] = o.TagNames
 	}
-	toSerialize["iterations"] = o.Iterations
 	toSerialize["links"] = o.Links
 	return toSerialize, nil
 }
@@ -569,7 +541,6 @@ func (o *WorkItemShortApiResult) UnmarshalJSON(data []byte) (err error) {
 		"priority",
 		"sourceType",
 		"isDeleted",
-		"iterations",
 		"links",
 	}
 

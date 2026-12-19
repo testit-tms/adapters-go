@@ -41,6 +41,7 @@ type WorkItemApiResult struct {
 	State WorkItemStateApiModel `json:"state"`
 	// Priority level of the work item
 	Priority WorkItemPriorityApiModel `json:"priority"`
+	// Indicates whether the work item is automated
 	IsAutomated bool `json:"isAutomated"`
 	// Set of custom attributes associated with the work item
 	Attributes map[string]interface{} `json:"attributes"`
@@ -60,6 +61,8 @@ type WorkItemApiResult struct {
 	Iterations []IterationModel `json:"iterations"`
 	// Automated tests associated with the work item
 	AutoTests []AutoTestModel `json:"autoTests"`
+	// Set of related test cases linked to the work item.  If the current work item is manual test case, the field contains related auto test cases.  If the current work item is auto test case, the field contains related manual test cases.
+	RelatedWorkItems []RelatedTestCaseApiModel `json:"relatedWorkItems"`
 	// Files attached to the work item
 	Attachments []AttachmentModel `json:"attachments"`
 	// Set of links related to the work item
@@ -68,6 +71,8 @@ type WorkItemApiResult struct {
 	Parameters []WorkItemParameterKeyApiResult `json:"parameters"`
 	// Indicates whether the work item is marked as deleted
 	IsDeleted bool `json:"isDeleted"`
+	// Full namespace of the work item
+	Namespace NullableString `json:"namespace,omitempty"`
 }
 
 type _WorkItemApiResult WorkItemApiResult
@@ -76,7 +81,7 @@ type _WorkItemApiResult WorkItemApiResult
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewWorkItemApiResult(id string, globalId int64, projectId string, sectionId string, name string, entityTypeName WorkItemEntityTypeApiModel, duration int32, state WorkItemStateApiModel, priority WorkItemPriorityApiModel, isAutomated bool, attributes map[string]interface{}, tags []TagModel, sectionPreconditionSteps []StepModel, sectionPostconditionSteps []StepModel, preconditionSteps []StepModel, steps []StepModel, postconditionSteps []StepModel, iterations []IterationModel, autoTests []AutoTestModel, attachments []AttachmentModel, links []LinkModel, parameters []WorkItemParameterKeyApiResult, isDeleted bool) *WorkItemApiResult {
+func NewWorkItemApiResult(id string, globalId int64, projectId string, sectionId string, name string, entityTypeName WorkItemEntityTypeApiModel, duration int32, state WorkItemStateApiModel, priority WorkItemPriorityApiModel, isAutomated bool, attributes map[string]interface{}, tags []TagModel, sectionPreconditionSteps []StepModel, sectionPostconditionSteps []StepModel, preconditionSteps []StepModel, steps []StepModel, postconditionSteps []StepModel, iterations []IterationModel, autoTests []AutoTestModel, relatedWorkItems []RelatedTestCaseApiModel, attachments []AttachmentModel, links []LinkModel, parameters []WorkItemParameterKeyApiResult, isDeleted bool) *WorkItemApiResult {
 	this := WorkItemApiResult{}
 	this.Id = id
 	this.GlobalId = globalId
@@ -97,6 +102,7 @@ func NewWorkItemApiResult(id string, globalId int64, projectId string, sectionId
 	this.PostconditionSteps = postconditionSteps
 	this.Iterations = iterations
 	this.AutoTests = autoTests
+	this.RelatedWorkItems = relatedWorkItems
 	this.Attachments = attachments
 	this.Links = links
 	this.Parameters = parameters
@@ -610,6 +616,30 @@ func (o *WorkItemApiResult) SetAutoTests(v []AutoTestModel) {
 	o.AutoTests = v
 }
 
+// GetRelatedWorkItems returns the RelatedWorkItems field value
+func (o *WorkItemApiResult) GetRelatedWorkItems() []RelatedTestCaseApiModel {
+	if o == nil {
+		var ret []RelatedTestCaseApiModel
+		return ret
+	}
+
+	return o.RelatedWorkItems
+}
+
+// GetRelatedWorkItemsOk returns a tuple with the RelatedWorkItems field value
+// and a boolean to check if the value has been set.
+func (o *WorkItemApiResult) GetRelatedWorkItemsOk() ([]RelatedTestCaseApiModel, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.RelatedWorkItems, true
+}
+
+// SetRelatedWorkItems sets field value
+func (o *WorkItemApiResult) SetRelatedWorkItems(v []RelatedTestCaseApiModel) {
+	o.RelatedWorkItems = v
+}
+
 // GetAttachments returns the Attachments field value
 func (o *WorkItemApiResult) GetAttachments() []AttachmentModel {
 	if o == nil {
@@ -706,6 +736,48 @@ func (o *WorkItemApiResult) SetIsDeleted(v bool) {
 	o.IsDeleted = v
 }
 
+// GetNamespace returns the Namespace field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *WorkItemApiResult) GetNamespace() string {
+	if o == nil || IsNil(o.Namespace.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.Namespace.Get()
+}
+
+// GetNamespaceOk returns a tuple with the Namespace field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *WorkItemApiResult) GetNamespaceOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.Namespace.Get(), o.Namespace.IsSet()
+}
+
+// HasNamespace returns a boolean if a field has been set.
+func (o *WorkItemApiResult) HasNamespace() bool {
+	if o != nil && o.Namespace.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetNamespace gets a reference to the given NullableString and assigns it to the Namespace field.
+func (o *WorkItemApiResult) SetNamespace(v string) {
+	o.Namespace.Set(&v)
+}
+// SetNamespaceNil sets the value for Namespace to be an explicit nil
+func (o *WorkItemApiResult) SetNamespaceNil() {
+	o.Namespace.Set(nil)
+}
+
+// UnsetNamespace ensures that no value is present for Namespace, not even an explicit nil
+func (o *WorkItemApiResult) UnsetNamespace() {
+	o.Namespace.Unset()
+}
+
 func (o WorkItemApiResult) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -738,10 +810,14 @@ func (o WorkItemApiResult) ToMap() (map[string]interface{}, error) {
 	toSerialize["postconditionSteps"] = o.PostconditionSteps
 	toSerialize["iterations"] = o.Iterations
 	toSerialize["autoTests"] = o.AutoTests
+	toSerialize["relatedWorkItems"] = o.RelatedWorkItems
 	toSerialize["attachments"] = o.Attachments
 	toSerialize["links"] = o.Links
 	toSerialize["parameters"] = o.Parameters
 	toSerialize["isDeleted"] = o.IsDeleted
+	if o.Namespace.IsSet() {
+		toSerialize["namespace"] = o.Namespace.Get()
+	}
 	return toSerialize, nil
 }
 
@@ -769,6 +845,7 @@ func (o *WorkItemApiResult) UnmarshalJSON(data []byte) (err error) {
 		"postconditionSteps",
 		"iterations",
 		"autoTests",
+		"relatedWorkItems",
 		"attachments",
 		"links",
 		"parameters",

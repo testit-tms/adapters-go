@@ -27,9 +27,9 @@ type TestRunApiResult struct {
 	Name string `json:"name"`
 	// Test run description
 	Description NullableString `json:"description,omitempty"`
-	// Test run launch source              Once launch source is specified it cannot be updated.
+	// Test run launch source                Once launch source is specified it cannot be updated.
 	LaunchSource NullableString `json:"launchSource,omitempty"`
-	// Project unique identifier              This property is used to link test run with project.
+	// Project unique identifier                This property is used to link test run with project.
 	ProjectId string `json:"projectId"`
 	// Test run state
 	// Deprecated

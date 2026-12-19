@@ -51,6 +51,8 @@ type CreateWorkItemApiModel struct {
 	Iterations []AssignIterationApiModel `json:"iterations,omitempty"`
 	// Set of automated tests linked to the work item
 	AutoTests []AutoTestIdModel `json:"autoTests,omitempty"`
+	// Set of related test cases linked to the work item.  If the current work item is manual test case, the field contains related auto test cases.  If the current work item is auto test case, the field is ignored.
+	RelatedWorkItems []AssignAutoTestCaseIdApiModel `json:"relatedWorkItems,omitempty"`
 	// Set of files attached to the work item
 	Attachments []AssignAttachmentApiModel `json:"attachments,omitempty"`
 	// Set of links related to the work item
@@ -543,6 +545,39 @@ func (o *CreateWorkItemApiModel) SetAutoTests(v []AutoTestIdModel) {
 	o.AutoTests = v
 }
 
+// GetRelatedWorkItems returns the RelatedWorkItems field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateWorkItemApiModel) GetRelatedWorkItems() []AssignAutoTestCaseIdApiModel {
+	if o == nil {
+		var ret []AssignAutoTestCaseIdApiModel
+		return ret
+	}
+	return o.RelatedWorkItems
+}
+
+// GetRelatedWorkItemsOk returns a tuple with the RelatedWorkItems field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateWorkItemApiModel) GetRelatedWorkItemsOk() ([]AssignAutoTestCaseIdApiModel, bool) {
+	if o == nil || IsNil(o.RelatedWorkItems) {
+		return nil, false
+	}
+	return o.RelatedWorkItems, true
+}
+
+// HasRelatedWorkItems returns a boolean if a field has been set.
+func (o *CreateWorkItemApiModel) HasRelatedWorkItems() bool {
+	if o != nil && !IsNil(o.RelatedWorkItems) {
+		return true
+	}
+
+	return false
+}
+
+// SetRelatedWorkItems gets a reference to the given []AssignAutoTestCaseIdApiModel and assigns it to the RelatedWorkItems field.
+func (o *CreateWorkItemApiModel) SetRelatedWorkItems(v []AssignAutoTestCaseIdApiModel) {
+	o.RelatedWorkItems = v
+}
+
 // GetAttachments returns the Attachments field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *CreateWorkItemApiModel) GetAttachments() []AssignAttachmentApiModel {
 	if o == nil {
@@ -684,6 +719,9 @@ func (o CreateWorkItemApiModel) ToMap() (map[string]interface{}, error) {
 	}
 	if o.AutoTests != nil {
 		toSerialize["autoTests"] = o.AutoTests
+	}
+	if o.RelatedWorkItems != nil {
+		toSerialize["relatedWorkItems"] = o.RelatedWorkItems
 	}
 	if o.Attachments != nil {
 		toSerialize["attachments"] = o.Attachments

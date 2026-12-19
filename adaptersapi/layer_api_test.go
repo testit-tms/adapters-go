@@ -25,7 +25,8 @@ func TestAutoTestCreateApiModel_layer_with_source_run(t *testing.T) {
 }
 
 func TestAutoTestUpdateApiModel_resetLayer_false_and_layer(t *testing.T) {
-	req := adaptersapi.NewAutoTestUpdateApiModel("project", "ext", "name", false)
+	req := adaptersapi.NewAutoTestUpdateApiModel("project", "ext", "name")
+	req.SetResetLayer(false)
 	req.SetLayer(*adaptersapi.NewLayerApiModel("my-custom-layer", adaptersapi.LAYERSOURCE_RUN))
 
 	data, err := json.Marshal(req)
@@ -35,7 +36,8 @@ func TestAutoTestUpdateApiModel_resetLayer_false_and_layer(t *testing.T) {
 }
 
 func TestAutoTestUpdateApiModel_no_layer_resetLayer_false(t *testing.T) {
-	req := adaptersapi.NewAutoTestUpdateApiModel("project", "ext", "name", false)
+	req := adaptersapi.NewAutoTestUpdateApiModel("project", "ext", "name")
+	req.SetResetLayer(false)
 
 	data, err := json.Marshal(req)
 	require.NoError(t, err)

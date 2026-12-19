@@ -12,6 +12,8 @@ package adaptersapi
 
 import (
 	"encoding/json"
+	"bytes"
+	"fmt"
 )
 
 // checks if the Operation type satisfies the MappedNullable interface at compile time
@@ -19,18 +21,21 @@ var _ MappedNullable = &Operation{}
 
 // Operation struct for Operation
 type Operation struct {
-	Value interface{} `json:"value,omitempty"`
+	Value interface{} `json:"value"`
 	Path NullableString `json:"path,omitempty"`
 	Op NullableString `json:"op,omitempty"`
 	From NullableString `json:"from,omitempty"`
 }
 
+type _Operation Operation
+
 // NewOperation instantiates a new Operation object
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewOperation() *Operation {
+func NewOperation(value interface{}) *Operation {
 	this := Operation{}
+	this.Value = value
 	return &this
 }
 
@@ -42,16 +47,18 @@ func NewOperationWithDefaults() *Operation {
 	return &this
 }
 
-// GetValue returns the Value field value if set, zero value otherwise (both if not set or set to explicit null).
+// GetValue returns the Value field value
+// If the value is explicit nil, the zero value for interface{} will be returned
 func (o *Operation) GetValue() interface{} {
 	if o == nil {
 		var ret interface{}
 		return ret
 	}
+
 	return o.Value
 }
 
-// GetValueOk returns a tuple with the Value field value if set, nil otherwise
+// GetValueOk returns a tuple with the Value field value
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *Operation) GetValueOk() (*interface{}, bool) {
@@ -61,16 +68,7 @@ func (o *Operation) GetValueOk() (*interface{}, bool) {
 	return &o.Value, true
 }
 
-// HasValue returns a boolean if a field has been set.
-func (o *Operation) HasValue() bool {
-	if o != nil && !IsNil(o.Value) {
-		return true
-	}
-
-	return false
-}
-
-// SetValue gets a reference to the given interface{} and assigns it to the Value field.
+// SetValue sets field value
 func (o *Operation) SetValue(v interface{}) {
 	o.Value = v
 }
@@ -224,6 +222,43 @@ func (o Operation) ToMap() (map[string]interface{}, error) {
 		toSerialize["from"] = o.From.Get()
 	}
 	return toSerialize, nil
+}
+
+func (o *Operation) UnmarshalJSON(data []byte) (err error) {
+	// This validates that all required properties are included in the JSON object
+	// by unmarshalling the object into a generic map with string keys and checking
+	// that every required field exists as a key in the generic map.
+	requiredProperties := []string{
+		"value",
+	}
+
+	allProperties := make(map[string]interface{})
+
+	err = json.Unmarshal(data, &allProperties)
+
+	if err != nil {
+		return err;
+	}
+
+	for _, requiredProperty := range(requiredProperties) {
+		if _, exists := allProperties[requiredProperty]; !exists {
+			return fmt.Errorf("no value given for required property %v", requiredProperty)
+		}
+	}
+
+	varOperation := _Operation{}
+
+	decoder := json.NewDecoder(bytes.NewReader(data))
+	decoder.DisallowUnknownFields()
+	err = decoder.Decode(&varOperation)
+
+	if err != nil {
+		return err
+	}
+
+	*o = Operation(varOperation)
+
+	return err
 }
 
 type NullableOperation struct {
