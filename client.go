@@ -41,7 +41,7 @@ func newClient(cfg config.Config) *tmsClient {
 	tr := &http.Transport{
 		TLSClientConfig: &tls.Config{InsecureSkipVerify: cfg.CertValidation},
 	}
-	hc := &http.Client{Transport: tr}
+	hc := &http.Client{Transport: &client_helpers.RetryTransport{Base: tr, Logger: slog.Default()}}
 	configuration := tmsclient.NewConfiguration()
 	configuration.Host = strings.TrimPrefix(strings.TrimSuffix(cfg.Url, "/"), fmt.Sprintf("%s://", scheme))
 	configuration.Scheme = scheme
