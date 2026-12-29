@@ -32,9 +32,9 @@ func TestEscapeHtmlTags(t *testing.T) {
 			expected: "Hello &lt;br/&gt; world",
 		},
 		{
-			name:     "String with already escaped characters",
+			name:     "String with escaped-looking brackets",
 			input:    "Hello \\<b\\>world\\</b\\>",
-			expected: "Hello \\&lt;b\\&gt;world\\&lt;/b\\&gt;",
+			expected: "Hello \\<b\\>world\\</b\\>",
 		},
 		{
 			name:     "String with script tag",
@@ -60,6 +60,26 @@ func TestEscapeHtmlTags(t *testing.T) {
 			name:     "String with incomplete tag",
 			input:    "Hello < world",
 			expected: "Hello < world", // No complete HTML tags
+		},
+		{
+			name:     "Mixed text with markup",
+			input:    "in <module>: value < 10 and <b title=\"x > y\">bold</b> and value > 1",
+			expected: "in <module>: value < 10 and &lt;b title=\"x &gt; y\"&gt;bold&lt;/b&gt; and value > 1",
+		},
+		{
+			name:     "Comments and doctype",
+			input:    "<!-- comment --><!DOCTYPE html>",
+			expected: "<!-- comment --><!DOCTYPE html>",
+		},
+		{
+			name:     "Generic type name",
+			input:    "List<string>",
+			expected: "List<string>",
+		},
+		{
+			name:     "Incomplete quoted attribute",
+			input:    "<a title=\"unfinished",
+			expected: "<a title=\"unfinished",
 		},
 	}
 
@@ -322,9 +342,9 @@ func TestDoubleEscapingPrevention(t *testing.T) {
 		expected string
 	}{
 		{
-			name:     "Already escaped characters should not be double escaped",
+			name:     "Escaped-looking brackets remain unchanged",
 			input:    "Hello \\<b\\>world\\</b\\>",
-			expected: "Hello \\&lt;b\\&gt;world\\&lt;/b\\&gt;",
+			expected: "Hello \\<b\\>world\\</b\\>",
 		},
 		{
 			name:     "Mix of escaped and unescaped",
