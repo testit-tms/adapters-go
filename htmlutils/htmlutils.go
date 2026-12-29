@@ -12,14 +12,12 @@ const (
 )
 
 var (
-	// Regex pattern to detect HTML tags
-	htmlTagPattern = regexp.MustCompile(`<\S.*?(?:>|\/>)`)
+	htmlTagPattern = regexp.MustCompile(`(?i)</?[a-zA-Z][a-zA-Z0-9:_-]*(\s+[a-zA-Z_:][-a-zA-Z0-9_:.]*(\s*=\s*("[^"]*"|'[^']*'|[^\s>]+))?)*\s*/?>`)
+	pythonTracebackTagPattern = regexp.MustCompile(`(?i)^</?(module|lambda|listcomp|genexpr|setcomp|dictcomp|stdin|string)\b`)
 )
 
 // EscapeHtmlTags escapes HTML tags to prevent XSS attacks.
-// First checks if the string contains HTML tags using regex pattern.
-// Only performs escaping if HTML tags are detected.
-// Escapes all < as \< and > as \> avoiding double escaping.
+// Only matched HTML tags are escaped; surrounding text remains unchanged.
 // Can be disabled by setting NO_ESCAPE_HTML environment variable to "true"
 func EscapeHtmlTags(text string) string {
 	if text == "" {
@@ -31,22 +29,16 @@ func EscapeHtmlTags(text string) string {
 		return text
 	}
 
-	// First check if the string contains HTML tags
 	if !htmlTagPattern.MatchString(text) {
-		return text // No HTML tags found, return original string
+		return text
 	}
 
-	// Simple approach: replace all < and > with escaped versions
-	// Check if already escaped to avoid double escaping
-	result := text
-
-	// Replace unescaped < with \<
-	result = strings.ReplaceAll(result, "<", "&lt;")
-
-	// Replace unescaped > with \>
-	result = strings.ReplaceAll(result, ">", "&gt;")
-
-	return result
+	return htmlTagPattern.ReplaceAllStringFunc(text, func(tag string) string {
+		if pythonTracebackTagPattern.MatchString(tag) {
+			return tag
+		}
+		return strings.ReplaceAll(strings.ReplaceAll(tag, "<", "&lt;"), ">", "&gt;")
+	})
 }
 
 // EscapeHtmlInObject escapes HTML tags in all string fields and properties of an object using reflection
